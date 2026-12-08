@@ -1,5 +1,7 @@
 # christmas-tree-v17.6 · 圣诞树动态页
 
+**在线地址：** https://3318338872.github.io/christmas-tree-v17.6/
+
 单文件 HTML，零依赖、零外链：双击 `christmas-tree-v17.6.html` 就能在浏览器里直接看，不需要服务器，也不需要联网。
 
 ## 页面里有什么
