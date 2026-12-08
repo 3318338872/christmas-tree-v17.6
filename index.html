@@ -615,9 +615,7 @@
   var last = 0;
   var time = 0;
 
-  function frame(now) {
-    requestAnimationFrame(frame);
-
+  function step(now) {
     if (!last) last = now;
     var dt = now - last;
     last = now;
@@ -636,6 +634,11 @@
     drawStarTopper(time);
     drawSnow(time, k);
     drawSparks(k);
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    step(now);
   }
 
   /* ============ 事件 ============ */
@@ -657,6 +660,9 @@
   });
 
   resize();
+  time = performance.now();
+  last = time;
+  step(time);                       // 立刻画好首帧，不依赖 rAF（后台标签页也能看到画面）
   requestAnimationFrame(frame);
 })();
 </script>
